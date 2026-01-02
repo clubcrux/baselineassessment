@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Crux Baseline Assessment Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #15222D;
+            background: #EEEBEA;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(21, 34, 45, 0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #15222D 0%, #223E55 100%);
+            color: #EEEBEA;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .logo {
+            max-width: 180px;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .client-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            align-items: start;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .info-label {
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .goals-section {
+            background: #E6D8CF;
+            border-left: 4px solid #223E55;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+        
+        .goals-section h2 {
+            color: #15222D;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .goal-item {
+            padding: 8px 0;
+            font-size: 1.05em;
+        }
+        
+        .goal-item::before {
+            content: "→ ";
+            color: #223E55;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #15222D;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #223E55;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: #fff;
+            border: 2px solid #E1DDDC;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(21, 34, 45, 0.15);
+        }
+        
+        .metric-reference {
+            font-size: 0.85em;
+            color: #223E55;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #E1DDDC;
+            font-style: italic;
+        }
+        
+        .metric-label {
+            font-size: 0.85em;
+            color: #223E55;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .metric-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #15222D;
+            margin-bottom: 8px;
+        }
+        
+        .metric-status {
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .status-concern {
+            background: #fee;
+            color: #c0392b;
+        }
+        
+        .status-below {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-fair {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-good {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .assessment-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .assessment-item {
+            background: #EEEBEA;
+            border-left: 4px solid #DAC3B4;
+            padding: 20px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .assessment-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.85em;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .assessment-item h3 {
+            color: #15222D;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .finding {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .finding::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #223E55;
+            font-weight: bold;
+        }
+        
+        .recommendations {
+            background: #E6D8CF;
+            border: 2px solid #DAC3B4;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .recommendations h2 {
+            color: #15222D;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .rec-category {
+            margin-bottom: 25px;
+        }
+        
+        .rec-category h3 {
+            color: #223E55;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .rec-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #DAC3B4;
+        }
+        
+        .priority-high {
+            border-left-color: #e74c3c;
+        }
+        
+        .priority-medium {
+            border-left-color: #f39c12;
+        }
+        
+        .priority-low {
+            border-left-color: #27ae60;
+        }
+        
+        .priority-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .badge-high {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .badge-medium {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .badge-low {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .lifestyle-card {
+            background: white;
+            border: 2px solid #E1DDDC;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .lifestyle-card h3 {
+            color: #15222D;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .data-point {
+            padding: 10px 0;
+            border-bottom: 1px solid #EEEBEA;
+        }
+        
+        .data-point:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            color: #223E55;
+            font-size: 0.9em;
+        }
+        
+        .data-value {
+            color: #15222D;
+            margin-top: 4px;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #223E55 0%, #15222D 100%);
+            color: #EEEBEA;
+            border: 3px solid #DAC3B4;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 6px 20px rgba(21, 34, 45, 0.25);
+        }
+        
+        .summary-box h2 {
+            color: #EEEBEA;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            border-bottom: 2px solid #DAC3B4;
+            padding-bottom: 10px;
+        }
+        
+        .summary-box p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: #EEEBEA;
+        }
+        
+        .summary-box strong {
+            color: #DAC3B4;
+        }
+        
+        .footer {
+            background: #15222D;
+            color: #EEEBEA;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            max-width: 120px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://i.postimg.cc/Kvg9R5xp/Club-Crux-Logo.png" alt="Club Crux" class="logo" onerror="this.style.display='none'">
+            <h1>BASELINE ASSESSMENT REPORT</h1>
+            <div class="client-info">
+                <div class="info-item">
+                    <span class="info-label">Client:</span>
+                    <span>Catie Granata</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Assessment Date:</span>
+                    <span>29 December 2025</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Coach:</span>
+                    <span>Tony Nguyen</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Type:</span>
+                    <span>Baseline Health & Performance</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="goals-section">
+                <h2>Your Primary Goals</h2>
+                <div class="goal-item">Build lean muscle mass over 12 months</div>
+                <div class="goal-item">Increase daily energy levels</div>
+                <div class="goal-item">Improve cardiovascular fitness</div>
+            </div>
+
+            <section class="section">
+                <h2 class="section-title">Health Markers</h2>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Blood Pressure</div>
+                        <div class="metric-value">141/61</div>
+                        <span class="metric-status status-concern">Elevated Systolic</span>
+                        <div class="metric-reference">Optimal: <120/80 mmHg</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Resting Heart Rate</div>
+                        <div class="metric-value">100 bpm</div>
+                        <span class="metric-status status-concern">Above Optimal</span>
+                        <div class="metric-reference">Optimal: 60-80 bpm</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Estimated VO₂max</div>
+                        <div class="metric-value">28.1</div>
+                        <span class="metric-status status-below">Below Average</span>
+                        <div class="metric-reference">Target for age: >35 ml/kg/min</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Visceral Fat Level</div>
+                        <div class="metric-value">7</div>
+                        <span class="metric-status status-fair">Normal Range</span>
+                        <div class="metric-reference">Healthy: 1-12</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Body Composition</h2>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Bodyweight</div>
+                        <div class="metric-value">66.4 kg</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Body Mass Index (BMI)</div>
+                        <div class="metric-value">23.8</div>
+                        <span class="metric-status status-fair">Normal Range</span>
+                        <div class="metric-reference">Healthy: 18.5-24.9</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Fat Mass Index (FMI)</div>
+                        <div class="metric-value">6.9</div>
+                        <span class="metric-status status-fair">Normal Range</span>
+                        <div class="metric-reference">Optimal for females: 5.0-9.0 kg/m² (lower is better)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Lean Mass Index (LMI)</div>
+                        <div class="metric-value">16.9</div>
+                        <span class="metric-status status-fair">Normal Range</span>
+                        <div class="metric-reference">Optimal for females: 15-17 kg/m² (higher is better)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Body Fat Percentage</div>
+                        <div class="metric-value">~29%</div>
+                        <span class="metric-status status-below">Above Optimal</span>
+                        <div class="metric-reference">Optimal: 21-24%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Muscle Distribution</div>
+                        <div class="metric-value">Balanced</div>
+                        <span class="metric-status status-good">Good</span>
+                        <div style="color: #223E55; font-size: 0.9em; margin-top: 8px;">Left-right symmetry</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Strength Assessment</h2>
+                <div class="assessment-grid">
+                    <div class="assessment-item">
+                        <span class="assessment-status status-below">Needs Development</span>
+                        <h3>Lower Body</h3>
+                        <div class="finding">Goblet Squat: 20kg × 10 reps</div>
+                        <div class="finding">Strength present but limited by trunk bracing and hip stability</div>
+                        <div class="finding">Requires 30° wedges for adequate depth due to limited ankle ROM</div>
+                        <div class="metric-reference">Target: Bodyweight goblet squat × 15 reps with full depth, no wedges</div>
+                    </div>
+                    <div class="assessment-item">
+                        <span class="assessment-status status-concern">Low Capacity</span>
+                        <h3>Upper Body Push</h3>
+                        <div class="finding">Push-ups: 5 reps on toes</div>
+                        <div class="finding">Currently low relative to bodyweight</div>
+                        <div class="finding">Significant room for development</div>
+                        <div class="metric-reference">Target: 15-20 consecutive push-ups with good form</div>
+                    </div>
+                    <div class="assessment-item">
+                        <span class="assessment-status status-below">Needs Refinement</span>
+                        <h3>Upper Body Pull</h3>
+                        <div class="finding">Ring Rows: 10 reps</div>
+                        <div class="finding">Moderate pulling strength</div>
+                        <div class="finding">Trap-dominant patterns suggest compensatory mechanics rather than balanced upper-back engagement</div>
+                        <div class="metric-reference">Target: 15 reps with improved lat/rhomboid recruitment</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Movement Quality</h2>
+                <div class="assessment-grid">
+                    <div class="assessment-item">
+                        <span class="assessment-status status-concern">Limited Mobility</span>
+                        <h3>Squat & Hinge Patterns</h3>
+                        <div class="finding">Reduced trunk bracing and hip stability</div>
+                        <div class="finding">Very limited ankle ROM (requires heel elevation)</div>
+                        <div class="finding">Limited hip flexion range of motion</div>
+                        <div class="metric-reference">Target: Full depth squat without wedges, 90° hip flexion in 90/90 position</div>
+                    </div>
+                    <div class="assessment-item">
+                        <span class="assessment-status status-below">Restricted ROM</span>
+                        <h3>Overhead & Shoulder</h3>
+                        <div class="finding">No pain reported (positive)</div>
+                        <div class="finding">Limited range of motion observed</div>
+                        <div class="finding">Compensatory patterns in both supinated and pronated positions</div>
+                        <div class="metric-reference">Target: Full overhead reach with neutral spine, no compensations</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Lifestyle Snapshot</h2>
+                <div class="lifestyle-grid">
+                    <div class="lifestyle-card">
+                        <h3>Sleep</h3>
+                        <div class="data-point">
+                            <div class="data-label">Average Duration</div>
+                            <div class="data-value">~6 hours per night</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="data-label">Timing</div>
+                            <div class="data-value">Consistent</div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 4px; font-size: 0.9em;">
+                            ⚠️ Below recommended 7-9 hours for recovery
+                        </div>
+                    </div>
+                    <div class="lifestyle-card">
+                        <h3>Nutrition</h3>
+                        <div class="data-point">
+                            <div class="data-label">Meal Frequency</div>
+                            <div class="data-value">3 meals + 1-2 snacks</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="data-label">Protein at Meals</div>
+                            <div class="data-value">Not consistently established</div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 4px; font-size: 0.9em;">
+                            ⚠️ Key opportunity for muscle building
+                        </div>
+                    </div>
+                    <div class="lifestyle-card">
+                        <h3>Stimulants</h3>
+                        <div class="data-point">
+                            <div class="data-label">Daily Caffeine</div>
+                            <div class="data-value">1-2 energy drinks per day + pre-workout spread throughout day</div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 10px; background: #fee; border-radius: 4px; font-size: 0.9em;">
+                            ⚠️ May be masking inadequate recovery
+                        </div>
+                    </div>
+                    <div class="lifestyle-card">
+                        <h3>Work & Training</h3>
+                        <div class="data-point">
+                            <div class="data-label">Work Hours</div>
+                            <div class="data-value">11-12 hours/day, 5-6 days/week</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="data-label">Structured Training (last 4 weeks)</div>
+                            <div class="data-value">0 sessions</div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 10px; background: #fee; border-radius: 4px; font-size: 0.9em;">
+                            ⚠️ High work volume with no structured training creates recovery debt
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="recommendations">
+                <h2>Priority Recommendations</h2>
+                
+                <div class="rec-category">
+                    <h3>1. Cardiovascular Health (Immediate Attention)</h3>
+                    <div class="rec-item priority-high">
+                        <span class="priority-badge badge-high">High Priority</span>
+                        <p><strong>Medical Follow-Up:</strong> Blood pressure reading of 140/60 with resting heart rate of 100bpm warrants consultation with a healthcare provider. High caffeine intake may be contributing.</p>
+                    </div>
+                    <div class="rec-item priority-high">
+                        <span class="priority-badge badge-high">High Priority</span>
+                        <p><strong>Reduce Caffeine:</strong> Gradually decrease energy drink consumption to 0-1 per day maximum. Replace with adequate sleep and sustainable energy management strategies.</p>
+                    </div>
+                    <div class="rec-item priority-medium">
+                        <span class="priority-badge badge-medium">Medium Priority</span>
+                        <p><strong>Build Aerobic Base:</strong> Start with 2-3 sessions per week of low-intensity cardio (Zone 2) for 20-30 minutes. Walking, cycling, or rowing at conversational pace will improve VO₂max and lower resting heart rate over time.</p>
+                    </div>
+                </div>
+
+                <div class="rec-category">
+                    <h3>2. Sleep & Recovery</h3>
+                    <div class="rec-item priority-high">
+                        <span class="priority-badge badge-high">High Priority</span>
+                        <p><strong>Increase Sleep Duration:</strong> Target 7.5-8 hours per night minimum. This is foundational for muscle building, energy levels, and cardiovascular health. Consider this your primary "performance enhancer."</p>
+                    </div>
+                </div>
+
+                <div class="rec-category">
+                    <h3>3. Nutrition for Muscle Building</h3>
+                    <div class="rec-item priority-high">
+                        <span class="priority-badge badge-high">High Priority</span>
+                        <p><strong>Establish Protein Anchors:</strong> Include 25-35g protein at each main meal. This is non-negotiable for your muscle-building goal. Target total daily protein: ~130-150g (approximately 2g per kg bodyweight).</p>
+                    </div>
+                    <div class="rec-item priority-medium">
+                        <span class="priority-badge badge-medium">Medium Priority</span>
+                        <p><strong>Slight Caloric Surplus:</strong> With current FFM at 47.2kg and muscle-building as primary goal, work toward a small surplus (200-300 calories above maintenance) once protein and training are established.</p>
+                    </div>
+                </div>
+
+                <div class="rec-category">
+                    <h3>4. Strength Training Program</h3>
+                    <div class="rec-item priority-high">
+                        <span class="priority-badge badge-high">High Priority</span>
+                        <p><strong>Start Structured Resistance Training:</strong> Begin with 3 sessions per week focusing on fundamental movement patterns. Given your gymnastics and movement background, you have good body awareness to build upon.</p>
+                    </div>
+                    <div class="rec-item priority-medium">
+                        <span class="priority-badge badge-medium">Medium Priority</span>
+                        <p><strong>Address Movement Limitations:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Ankle mobility drills before lower body sessions</li>
+                            <li>Hip flexion and extension work (90/90 stretches, hip flexor stretches)</li>
+                            <li>Core bracing practice (dead bugs, planks with proper tension)</li>
+                            <li>Shoulder mobility and stability work (kneeling prayer stretch, YTWs)</li>
+                        </ul>
+                    </div>
+                    <div class="rec-item priority-medium">
+                        <span class="priority-badge badge-medium">Medium Priority</span>
+                        <p><strong>Focus Areas for Muscle Building:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Develop upper body pushing strength (currently lowest capacity)</li>
+                            <li>Build balanced upper back strength (reduce trap dominance)</li>
+                            <li>Strengthen trunk and hip stability to unlock lower body potential</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rec-category">
+                    <h3>5. Lifestyle Integration</h3>
+                    <div class="rec-item priority-medium">
+                        <span class="priority-badge badge-medium">Medium Priority</span>
+                        <p><strong>Energy Management:</strong> With 11-12 hour workdays, schedule training sessions strategically. Morning sessions may work best before work demands escalate. Even 30-40 minute sessions will be effective with proper programming.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <h2>The Path Forward</h2>
+                <p>Your assessment reveals a clear starting point with significant opportunity for improvement across all target areas. Your movement background gives you excellent kinesthetic awareness to build upon.</p>
+                
+                <p><strong>The Non-Negotiables for Your Success:</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+                    <li>Increased sleep: 7.5+ hours per night</li>
+                    <li>Consistent protein intake: 130-150g daily</li>
+                    <li>Structured resistance training: 3x per week</li>
+                    <li>Reduced caffeine dependence</li>
+                    <li>Medical guidance for cardiovascular markers</li>
+                    <li>Build aerobic base with Zone 2 cardio</li>
+                </ul>
+                
+                <p><strong>Realistic Expectations:</strong></p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Strength improvements:</strong> Measurable gains within 6-8 weeks</li>
+                    <li><strong>Body composition changes:</strong> Noticeable results within 12-16 weeks</li>
+                    <li><strong>12-month muscle building goal:</strong> Significant progress with consistent effort</li>
+                    <li><strong>Energy levels:</strong> Improvement within 2-3 weeks of addressing sleep and caffeine habits</li>
+                </ul>
+                
+                <p style="margin-top: 20px;">This baseline gives us objective data to track progress. Every metric measured today will improve with consistent effort in the right direction. Your coach will design programming that addresses your specific movement limitations while progressing you toward your strength and physique goals.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <img src="https://i.postimg.cc/Kvg9R5xp/Club-Crux-Logo.png" alt="Club Crux" class="footer-logo" onerror="this.style.display='none'">
+            <p style="font-size: 0.9em; opacity: 0.9; margin-bottom: 5px;">Club Crux Baseline Assessment</p>
+            <p style="font-size: 0.85em; opacity: 0.7;">Copyright Club Crux 2025</p>
+        </div>
+    </div>
+</body>
+</html>
